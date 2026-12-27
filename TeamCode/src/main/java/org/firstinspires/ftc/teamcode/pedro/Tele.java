@@ -3,10 +3,9 @@ package org.firstinspires.ftc.teamcode.pedro;
 
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
-import com.pedropathing.math.Pose;
 
-public class TeleOp extends RobotBase {
-
+public abstract class Tele extends RobotBase {
+    protected abstract int targetAprilTag();
 
     @Override
     public void robotInit() {
@@ -20,12 +19,13 @@ public class TeleOp extends RobotBase {
 
     @Override
     public void robotStart() {
-
+        follower.setPose(OpModeStorage.autonomousEndPose);
+        follower.update();
     }
 
     @Override
     public void robotLoop() {
-
+        renewPosition(targetAprilTag());
         if (false) {
             // centric
             DrivePowers powers = ManualDrive.fieldCentric(

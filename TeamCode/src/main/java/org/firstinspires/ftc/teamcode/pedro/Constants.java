@@ -21,12 +21,10 @@ public class Constants {
                 c.backLeftName.set("lr");
                 c.frontRightName.set("rf");
                 c.backRightName.set("rr");
-
                 c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE);
                 c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
                 c.frontRightDirection.set(DcMotorSimple.Direction.FORWARD);
                 c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
-
                 c.manualBrakeMode.set(true);
             }
     );
@@ -64,6 +62,29 @@ public class Constants {
                 c.maxAchievableStrafeVelocity.set(52.34323936525474);
                 c.naturalForwardDeceleration.set(85.01144677379789);
                 c.naturalStrafeDeceleration.set(104.49787535782846);
+
+                // end point
+                c.parametricTConstraint.set(0.025); // last path ignore
+                c.velocityConstraint.set(0.1);
+                c.translationalConstraint.set(0.1); // error position
+                c.headingConstraint.set(0.007); // error heading (rad)
+                c.timeoutConstraint.set(50.0);
+
+                // Setting Path Constraints
+                c.brakeAggression.set(1.0);
+                c.maxBrakingPower.set(0.2);
+                c.maxAccelerationConstraint.set(ForesightConfig.Constraint.NONE);
+                c.maxVelocityConstraint.set(ForesightConfig.Constraint.NONE);
+                c.maxDecelerationConstraint.set(ForesightConfig.Constraint.NONE);
+                c.coastDownToVelocity.set(0.0);
+
+                // Setting Foresight Options
+                c.headingDriveRatio.set(0.5);
+                c.brakeAtEnd.set(true);
+                c.translationalDeviationTolerance.set(2.5);
+                c.headingDeviationTolerance.set(Math.toRadians(11.25));
+                c.cosineScale.set(false);
+
             }
     );
 
